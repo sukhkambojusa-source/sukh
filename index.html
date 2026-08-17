@@ -1,0 +1,992 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToolPop AI — Create. Play. Discover.</title>
+  <meta name="description" content="ToolPop AI is an all-in-one AI playground. Discover powerful AI tools, play addictive fun games, and upgrade with premium creator tools." />
+  <meta name="keywords" content="AI tools, AI games, YouTube tools, AI writer, AI generator, premium AI" />
+  <meta property="og:title" content="ToolPop AI — Your AI Playground" />
+  <meta property="og:description" content="Create amazing content, play addictive games, and discover powerful AI tools — all in one place." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://toolpop.ai/" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            glass: 'rgba(255,255,255,0.05)',
+            glassBorder: 'rgba(255,255,255,0.08)',
+            purpleAccent: '#a78bfa',
+            blueAccent: '#60a5fa',
+            darkBg: '#0a0a12',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #0a0a12;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(167,139,250,0.2); color: #fff; }
+    .glass-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-radius: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -10px rgba(167,139,250,0.1);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #e2d9fe 0%, #a78bfa 50%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-border {
+      position: relative;
+    }
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 1.5rem;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(167,139,250,0.4), rgba(96,165,250,0.4));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(167,139,250,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatGlow 12s ease-in-out infinite alternate;
+    }
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(10%, -10%) scale(1.1); }
+      100% { transform: translate(-10%, 10%) scale(0.9); }
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+      box-shadow: 0 10px 30px -10px rgba(139,92,246,0.5);
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 20px 40px -10px rgba(139,92,246,0.6);
+      transform: translateY(-2px) scale(1.02);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+    .input-glass {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1rem;
+      color: white;
+      transition: all 0.2s;
+    }
+    .input-glass:focus {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(167,139,250,0.4);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(167,139,250,0.1);
+    }
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(20, 20, 30, 0.9);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(20px);
+      padding: 1rem 2rem;
+      border-radius: 1rem;
+      z-index: 100;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    /* Game card hover effect */
+    .game-card:hover .game-overlay {
+      opacity: 1;
+    }
+    /* Skeleton loader */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    /* Mobile nav */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .mobile-menu.open {
+      max-height: 400px;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <!-- Toast -->
+  <div id="toast" class="toast font-body text-sm font-medium">Notification</div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-white/5 backdrop-blur-xl bg-[#0a0a12]/70">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purpleAccent to-blueAccent flex items-center justify-center shadow-lg shadow-purple-500/20 group-hover:shadow-purple-500/40 transition">
+          <i class="fa-solid fa-bolt text-white text-sm"></i>
+        </div>
+        <span class="font-display font-extrabold text-xl tracking-tight">ToolPop <span class="text-purpleAccent">AI</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#ai-tools" class="hover:text-white transition">AI Tools</a>
+        <a href="#games" class="hover:text-white transition">Games</a>
+        <a href="#creator-tools" class="hover:text-white transition">Creator Tools</a>
+        <a href="#pricing" class="hover:text-white transition">Pricing</a>
+      </div>
+
+      <div class="hidden md:flex items-center gap-3">
+        <a href="#account" class="btn-secondary px-4 py-2 rounded-xl text-sm font-semibold">Login</a>
+        <a href="#pricing" class="btn-primary px-5 py-2 rounded-xl text-sm font-semibold">Get Pro</a>
+      </div>
+
+      <button onclick="toggleMenu()" class="md:hidden text-white text-xl" aria-label="Open menu"><i class="fa-solid fa-bars-staggered"></i></button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu md:hidden border-t border-white/5 bg-[#0a0a12]/90 backdrop-blur-xl">
+      <div class="flex flex-col px-6 py-4 gap-4 text-base font-medium text-zinc-200">
+        <a href="#ai-tools" onclick="toggleMenu()" class="hover:text-white">AI Tools</a>
+        <a href="#games" onclick="toggleMenu()" class="hover:text-white">Games</a>
+        <a href="#creator-tools" onclick="toggleMenu()" class="hover:text-white">Creator Tools</a>
+        <a href="#pricing" onclick="toggleMenu()" class="hover:text-white">Pricing</a>
+        <a href="#account" onclick="toggleMenu()" class="hover:text-white">Login</a>
+        <a href="#pricing" onclick="toggleMenu()" class="btn-primary w-full text-center py-3 rounded-xl mt-2">Get Pro</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-20">
+      <div class="hero-glow top-[-100px] left-[-100px]"></div>
+      <div class="hero-glow bottom-[-150px] right-[-100px]" style="animation-delay: -6s;"></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+        <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs font-medium text-purpleAccent mb-8 backdrop-blur-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-purpleAccent animate-pulse"></span>
+          New AI Playground is Live
+        </div>
+
+        <h1 class="font-display font-extrabold text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tight mb-6">
+          Your AI <br>
+          <span class="gradient-text">Playground</span>
+        </h1>
+        <p class="text-lg md:text-2xl text-zinc-400 max-w-2xl mx-auto mb-10 font-light">
+          Create amazing content, play addictive games, and discover powerful AI tools — all in one place.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="#ai-tools" class="btn-primary px-8 py-4 rounded-2xl font-display font-bold text-lg shadow-xl shadow-purple-900/20">Explore AI Tools</a>
+          <a href="#games" class="btn-secondary px-8 py-4 rounded-2xl font-display font-bold text-lg">Play Games</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Tools -->
+    <section class="max-w-6xl mx-auto px-6 py-24">
+      <div class="flex items-end justify-between mb-12">
+        <div>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl mb-2">Trending Tools</h2>
+          <p class="text-zinc-400">Popular AI generators making waves right now.</p>
+        </div>
+        <a href="#ai-tools" class="hidden md:inline-flex text-purpleAccent hover:text-white transition font-medium">View all →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <a href="#ai-tools" class="glass-card p-6 group block">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500/20 to-violet-600/10 border border-violet-500/20 flex items-center justify-center mb-5 text-violet-300 text-xl">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-2">AI Story Generator</h3>
+          <p class="text-zinc-400 text-sm mb-4">Generate engaging short stories with custom genres and characters.</p>
+          <span class="text-sm font-semibold text-purpleAccent group-hover:text-white transition">Try Now →</span>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="#ai-tools" class="glass-card p-6 group block">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/20 flex items-center justify-center mb-5 text-blue-300 text-xl">
+            <i class="fa-solid fa-comment-dots"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-2">AI Caption Generator</h3>
+          <p class="text-zinc-400 text-sm mb-4">Craft the perfect caption for any photo, mood, or audience.</p>
+          <span class="text-sm font-semibold text-purpleAccent group-hover:text-white transition">Try Now →</span>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="#ai-tools" class="glass-card p-6 group block">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500/20 to-rose-600/10 border border-rose-500/20 flex items-center justify-center mb-5 text-rose-300 text-xl">
+            <i class="fa-solid fa-fire-flame-curved"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-2">AI Roast Generator</h3>
+          <p class="text-zinc-400 text-sm mb-4">Hilarious, sharp, AI-powered roasts tailored to any prompt.</p>
+          <span class="text-sm font-semibold text-purpleAccent group-hover:text-white transition">Try Now →</span>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="#ai-tools" class="glass-card p-6 group block">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-600/10 border border-amber-500/20 flex items-center justify-center mb-5 text-amber-300 text-xl">
+            <i class="fa-solid fa-image"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-2">AI Image Prompts</h3>
+          <p class="text-zinc-400 text-sm mb-4">Generate stunning, detailed prompts for image AI generators.</p>
+          <span class="text-sm font-semibold text-purpleAccent group-hover:text-white transition">Try Now →</span>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="#creator-tools" class="glass-card p-6 group block">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500/20 to-pink-600/10 border border-pink-500/20 flex items-center justify-center mb-5 text-pink-300 text-xl">
+            <i class="fa-brands fa-youtube"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-2">YouTube Script Generator</h3>
+          <p class="text-zinc-400 text-sm mb-4">Write high-retention scripts for your next video in seconds.</p>
+          <span class="text-sm font-semibold text-purpleAccent group-hover:text-white transition">Try Now →</span>
+        </a>
+
+        <!-- Card 6 -->
+        <a href="#creator-tools" class="glass-card p-6 group block">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 border border-cyan-500/20 flex items-center justify-center mb-5 text-cyan-300 text-xl">
+            <i class="fa-solid fa-heading"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-2">YouTube Title Generator</h3>
+          <p class="text-zinc-400 text-sm mb-4">Create SEO-friendly, click-worthy video titles instantly.</p>
+          <span class="text-sm font-semibold text-purpleAccent group-hover:text-white transition">Try Now →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- AI Tools Dashboard -->
+    <section id="ai-tools" class="max-w-6xl mx-auto px-6 py-24">
+      <div class="text-center mb-16">
+        <h2 class="font-display font-extrabold text-4xl md:text-5xl mb-4">AI Tools Dashboard</h2>
+        <p class="text-zinc-400 max-w-xl mx-auto">Complete control over writing, creative, and creator AI generators. Fully API-ready.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-10" id="categoryFilters">
+        <button onclick="filterTools('all')" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-white/10 border border-white/10 hover:bg-white/15 transition">All</button>
+        <button onclick="filterTools('writing')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-transparent border border-white/5 hover:bg-white/10 transition">Writing AI</button>
+        <button onclick="filterTools('creator')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-transparent border border-white/5 hover:bg-white/10 transition">Creator AI</button>
+        <button onclick="filterTools('creative')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-transparent border border-white/5 hover:bg-white/10 transition">Creative AI</button>
+      </div>
+
+      <div id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tools injected via JS -->
+      </div>
+    </section>
+
+    <!-- Fun Games -->
+    <section id="games" class="max-w-6xl mx-auto px-6 py-24">
+      <div class="text-center mb-16">
+        <h2 class="font-display font-extrabold text-4xl md:text-5xl mb-4">Fun AI Games</h2>
+        <p class="text-zinc-400 max-w-xl mx-auto">Play addictive AI-powered games and share your results with friends.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Game Card Template -->
+        <div onclick="startGame('roast')" class="game-card relative glass-card p-6 cursor-pointer overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-t from-violet-600/20 to-transparent opacity-0 hover:opacity-100 transition duration-300 pointer-events-none"></div>
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500/20 to-violet-700/10 border border-violet-500/20 flex items-center justify-center mb-4 text-violet-300 text-xl">
+            <i class="fa-solid fa-face-meh-blank"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-1">AI Roast Me</h3>
+          <p class="text-zinc-400 text-sm mb-4">Get a hilarious AI roast based on any topic you choose.</p>
+          <button class="btn-secondary w-full py-2.5 rounded-xl text-sm font-semibold">Start Game</button>
+        </div>
+
+        <div onclick="startGame('personality')" class="game-card relative glass-card p-6 cursor-pointer overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-700/10 border border-emerald-500/20 flex items-center justify-center mb-4 text-emerald-300 text-xl">
+            <i class="fa-solid fa-user-secret"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-1">Guess My Personality</h3>
+          <p class="text-zinc-400 text-sm mb-4">Answer quick questions and see what the AI predicts.</p>
+          <button class="btn-secondary w-full py-2.5 rounded-xl text-sm font-semibold">Start Game</button>
+        </div>
+
+        <div onclick="startGame('story')" class="game-card relative glass-card p-6 cursor-pointer overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-700/10 border border-amber-500/20 flex items-center justify-center mb-4 text-amber-300 text-xl">
+            <i class="fa-solid fa-book-open-reader"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-1">AI Story Challenge</h3>
+          <p class="text-zinc-400 text-sm mb-4">Co-write a story line by line with the AI.</p>
+          <button class="btn-secondary w-full py-2.5 rounded-xl text-sm font-semibold">Start Game</button>
+        </div>
+
+        <div onclick="startGame('trivia')" class="game-card relative glass-card p-6 cursor-pointer overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500/20 to-rose-700/10 border border-rose-500/20 flex items-center justify-center mb-4 text-rose-300 text-xl">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="font-display font-bold text-xl mb-1">Trivia Challenge</h3>
+          <p class="text-zinc-400 text-sm mb-4">Test your knowledge against AI-generated trivia questions.</p>
+          <button class="btn-secondary w-full py-2.5 rounded-xl text-sm font-semibold">Start Game</button>
+        </div>
+      </div>
+
+      <!-- Active Game UI -->
+      <div id="gameArea" class="hidden mt-10 glass-card p-8 md:p-12 text-center">
+        <div id="gameContent">
+          <h3 id="gameTitle" class="font-display font-extrabold text-3xl mb-4">AI Roast Me</h3>
+          <p id="gameStatus" class="text-zinc-300 mb-6">Type a topic and hit generate for a funny AI roast.</p>
+          
+          <div id="roastArea" class="text-center">
+            <input type="text" id="roastInput" placeholder="e.g. my lazy roommate" class="input-glass px-5 py-3 w-full md:w-96 mx-auto mb-4 text-center" />
+            <button onclick="generateRoast()" class="btn-primary px-6 py-3 rounded-xl font-bold w-full md:w-auto">Generate Roast</button>
+          </div>
+
+          <div id="personalityArea" class="hidden text-center">
+            <p class="mb-6 text-zinc-200">Quick questions:</p>
+            <button onclick="generatePersonality()" class="btn-primary px-6 py-3 rounded-xl font-bold w-full md:w-auto">Reveal Personality</button>
+          </div>
+
+          <div id="storyArea" class="hidden text-center">
+            <textarea id="storyInput" placeholder="Start the story..." class="input-glass px-5 py-3 w-full md:w-[32rem] mx-auto mb-4 h-32 text-left"></textarea>
+            <button onclick="generateStory()" class="btn-primary px-6 py-3 rounded-xl font-bold w-full md:w-auto">Continue Story</button>
+          </div>
+
+          <div id="triviaArea" class="hidden text-center">
+            <p class="text-xl font-display font-bold mb-4 text-white" id="triviaQ">Loading question...</p>
+            <div class="flex flex-wrap justify-center gap-3" id="triviaOptions"></div>
+          </div>
+
+          <div id="gameResult" class="hidden mt-8">
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-violet-500/10 to-blue-500/10 border border-white/5 mb-6">
+              <h4 class="font-display font-bold text-xl mb-2">Your Result</h4>
+              <p id="gameResultText" class="text-zinc-200 text-lg leading-relaxed">Result will appear here.</p>
+            </div>
+            <div class="flex justify-center gap-3">
+              <button onclick="shareResult()" class="btn-secondary px-5 py-2.5 rounded-xl font-semibold text-sm"><i class="fa-solid fa-share-nodes mr-2"></i>Share</button>
+              <button onclick="startGame(currentGame)" class="btn-primary px-5 py-2.5 rounded-xl font-semibold text-sm">Play Again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creator Tools -->
+    <section id="creator-tools" class="max-w-6xl mx-auto px-6 py-24">
+      <div class="text-center mb-16">
+        <h2 class="font-display font-extrabold text-4xl md:text-5xl mb-4">Creator Tools</h2>
+        <p class="text-zinc-400 max-w-xl mx-auto">Everything YouTube, Instagram, and TikTok creators need in one place.</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-10">
+        <input type="text" id="creatorSearch" oninput="searchCreatorTools(this.value)" placeholder="Search creator tools..." class="input-glass px-5 py-2.5 w-full md:w-72" />
+      </div>
+
+      <div id="creatorGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Creator Tools -->
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="max-w-6xl mx-auto px-6 py-24">
+      <div class="text-center mb-16">
+        <h2 class="font-display font-extrabold text-4xl md:text-5xl mb-4">Simple Pricing</h2>
+        <p class="text-zinc-400 max-w-xl mx-auto">Start free. Upgrade when you're ready. No hidden fees.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <!-- Free -->
+        <div class="glass-card p-8 flex flex-col">
+          <h3 class="font-display font-extrabold text-2xl mb-2">Free</h3>
+          <p class="text-zinc-500 text-sm mb-6">Get started with basics</p>
+          <div class="text-4xl font-display font-extrabold mb-8">$0 <span class="text-base font-normal text-zinc-400">/month</span></div>
+          <ul class="space-y-3 text-sm text-zinc-300 mb-8 flex-1">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Limited AI generations</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Basic games</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Basic creator tools</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> Ads may be displayed</li>
+          </ul>
+          <a href="#account" onclick="showSignup()" class="btn-secondary text-center py-3 rounded-2xl font-bold">Start Free</a>
+        </div>
+
+        <!-- Pro -->
+        <div class="glass-card gradient-border p-8 flex flex-col relative shadow-2xl shadow-purple-900/20">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-violet-500 to-blue-500 text-white px-4 py-1 rounded-full text-xs font-bold tracking-wide shadow-lg">MOST POPULAR</div>
+          <h3 class="font-display font-extrabold text-2xl mb-2">Pro</h3>
+          <p class="text-zinc-500 text-sm mb-6">Unlock full potential</p>
+          <div class="text-4xl font-display font-extrabold mb-8">$9.99 <span class="text-base font-normal text-zinc-400">/month</span></div>
+          <ul class="space-y-3 text-sm text-zinc-200 mb-8 flex-1">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purpleAccent text-xs"></i> Higher AI usage limits</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purpleAccent text-xs"></i> Premium AI tools</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purpleAccent text-xs"></i> Premium games</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purpleAccent text-xs"></i> No ads</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purpleAccent text-xs"></i> Saved history & downloads</li>
+          </ul>
+          <a href="#pricing" onclick="showPaymentForm()" class="btn-primary text-center py-3 rounded-2xl font-bold">Get Pro</a>
+        </div>
+
+        <!-- Business -->
+        <div class="glass-card p-8 flex flex-col">
+          <h3 class="font-display font-extrabold text-2xl mb-2">Business</h3>
+          <p class="text-zinc-500 text-sm mb-6">Scale with teams</p>
+          <div class="text-4xl font-display font-extrabold mb-8">$29 <span class="text-base font-normal text-zinc-400">/month</span></div>
+          <ul class="space-y-3 text-sm text-zinc-300 mb-8 flex-1">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blueAccent text-xs"></i> Higher usage limits</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blueAccent text-xs"></i> Commercial usage rights</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blueAccent text-xs"></i> Team features</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blueAccent text-xs"></i> Priority processing</li>
+          </ul>
+          <a href="#pricing" onclick="showPaymentForm()" class="btn-secondary text-center py-3 rounded-2xl font-bold">Choose Business</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Account -->
+    <section id="account" class="max-w-6xl mx-auto px-6 py-24">
+      <div class="max-w-md mx-auto">
+        <div class="glass-card p-8 text-center">
+          <h2 class="font-display font-extrabold text-3xl mb-6">Account</h2>
+          <div id="authForms">
+            <form onsubmit="handleLogin(event)" class="space-y-4 text-left">
+              <input type="email" placeholder="Email" class="input-glass px-4 py-3 w-full" required />
+              <input type="password" placeholder="Password" class="input-glass px-4 py-3 w-full" required />
+              <button type="submit" class="btn-primary w-full py-3 rounded-xl font-bold">Log In</button>
+            </form>
+            <p class="text-xs text-zinc-500 mt-4">Demo mode only. Password is never stored in plain text.</p>
+            <div class="flex items-center gap-2 my-4">
+              <div class="h-px bg-white/10 flex-1"></div>
+              <span class="text-xs text-zinc-500">OR</span>
+              <div class="h-px bg-white/10 flex-1"></div>
+            </div>
+            <button onclick="showSignup()" class="btn-secondary w-full py-3 rounded-xl font-semibold text-sm">Create Account</button>
+          </div>
+
+          <!-- Dashboard (hidden initially) -->
+          <div id="userDashboard" class="hidden text-left">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-violet-500 to-blue-500 flex items-center justify-center text-white font-bold">U</div>
+              <div>
+                <h4 class="font-display font-bold text-lg">Demo User</h4>
+                <span class="text-xs bg-purpleAccent/20 text-purpleAccent px-2 py-0.5 rounded-full font-semibold">Free Plan</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="glass-card p-3">
+                <div class="text-xs text-zinc-400">AI Credits</div>
+                <div class="font-display font-bold text-xl">12 / 50</div>
+              </div>
+              <div class="glass-card p-3">
+                <div class="text-xs text-zinc-400">History</div>
+                <div class="font-display font-bold text-xl">3 Saved</div>
+              </div>
+            </div>
+            <div class="space-y-3 text-sm">
+              <a href="#" onclick="showToast('Subscription: Free')" class="block hover:text-purpleAccent">Subscription</a>
+              <a href="#" onclick="showToast('History loaded')" class="block hover:text-purpleAccent">Generation History</a>
+              <a href="#pricing" onclick="showToast('Upgrade to Pro')" class="block hover:text-purpleAccent">Upgrade Plan</a>
+            </div>
+            <button onclick="logout()" class="mt-6 text-xs text-zinc-500 hover:text-white">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment / Support Section -->
+    <section id="payment" class="max-w-5xl mx-auto px-6 py-24">
+      <div class="text-center mb-12">
+        <h2 class="font-display font-extrabold text-4xl md:text-5xl mb-4">Make a Payment</h2>
+        <p class="text-zinc-400 max-w-xl mx-auto">Choose your preferred method and submit your payment details for manual verification.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8">
+        <!-- Payment Info -->
+        <div class="glass-card p-8">
+          <h3 class="font-display font-bold text-xl mb-6">Payment Details</h3>
+          <div class="space-y-4 text-sm">
+            <div class="flex justify-between border-b border-white/5 pb-3">
+              <span class="text-zinc-400">UPI ID</span>
+              <span class="font-mono text-emerald-300">sardar492057@okaxis</span>
+            </div>
+            <div class="flex justify-between border-b border-white/5 pb-3">
+              <span class="text-zinc-400">Phone Number</span>
+              <span class="font-mono text-emerald-300">7973245671</span>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <h4 class="font-semibold mb-4">Scan to Pay</h4>
+            <div class="bg-white rounded-2xl p-4 inline-block shadow-2xl shadow-black/40">
+              <div class="w-48 h-48 bg-zinc-900 rounded-xl flex items-center justify-center border border-zinc-800">
+                <!-- Placeholder QR / Barcode -->
+                <div class="text-center">
+                  <i class="fa-solid fa-qrcode text-6xl text-zinc-700"></i>
+                  <p class="text-xs text-zinc-500 mt-2 font-mono">SCAN TO PAY</p>
+                  <p class="text-[10px] text-zinc-600">sardar492057@okaxis</p>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-zinc-500 mt-3">Note: Admin can upload/replace QR image from the dashboard.</p>
+          </div>
+        </div>
+
+        <!-- Verification Form -->
+        <div class="glass-card p-8">
+          <h3 class="font-display font-bold text-xl mb-6">Submit Payment Details</h3>
+          <form onsubmit="handlePaymentVerification(event)" class="space-y-4">
+            <input type="text" placeholder="Name" class="input-glass px-4 py-3 w-full" required />
+            <input type="email" placeholder="Email" class="input-glass px-4 py-3 w-full" required />
+            <input type="number" placeholder="Payment Amount (INR)" class="input-glass px-4 py-3 w-full" required />
+            <select class="input-glass px-4 py-3 w-full" required>
+              <option value="">Select Payment Method</option>
+              <option value="UPI">UPI</option>
+              <option value="Bank">Bank Transfer</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="text" placeholder="UPI ID / Phone Number Used" class="input-glass px-4 py-3 w-full" required />
+            <input type="text" placeholder="UTR / Transaction ID" class="input-glass px-4 py-3 w-full" required />
+            
+            <div>
+              <label class="block text-xs text-zinc-400 mb-2">Screenshot Upload (Optional)</label>
+              <input type="file" accept="image/*" class="hidden" id="screenshotUpload" />
+              <label for="screenshotUpload" class="block w-full py-3 px-4 rounded-xl border border-dashed border-white/10 hover:bg-white/5 text-center text-sm text-zinc-300 cursor-pointer">
+                Click to upload screenshot
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary w-full py-3 rounded-xl font-bold">Submit for Verification</button>
+          </form>
+          <div id="paymentStatus" class="hidden mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-sm">
+            Payment submitted successfully. Your payment will be reviewed.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin" class="max-w-6xl mx-auto px-6 py-24 hidden">
+      <div class="glass-card p-8 md:p-10">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <h2 class="font-display font-extrabold text-3xl">Admin Dashboard</h2>
+            <p class="text-zinc-500 text-sm">Secure admin-only area.</p>
+          </div>
+          <button onclick="document.getElementById('admin').classList.add('hidden')" class="btn-secondary px-4 py-2 rounded-xl text-xs font-bold">Close</button>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-4 mb-8">
+          <div class="glass-card p-4"><div class="text-xs text-zinc-400">Total Users</div><div class="font-display font-bold text-2xl">3,482</div></div>
+          <div class="glass-card p-4"><div class="text-xs text-zinc-400">Pro Users</div><div class="font-display font-bold text-2xl">412</div></div>
+          <div class="glass-card p-4"><div class="text-xs text-zinc-400">Revenue</div><div class="font-display font-bold text-2xl">$42,100</div></div>
+          <div class="glass-card p-4"><div class="text-xs text-zinc-400">Pending Payments</div><div class="font-display font-bold text-2xl text-amber-300">14</div></div>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="font-display font-bold text-xl mb-4">Pending Payments</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-zinc-400 border-b border-white/5">
+                <tr><th class="py-2">Name</th><th>Email</th><th>Amount</th><th>UTR</th><th>Date</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody class="divide-y divide-white/5">
+                <tr>
+                  <td class="py-3">Anjali R.</td>
+                  <td>anjali@test.com</td>
+                  <td>₹999</td>
+                  <td class="font-mono text-xs">UPI123456</td>
+                  <td>2026-01-10</td>
+                  <td><span class="text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-full text-xs">Pending</span></td>
+                  <td>
+                    <button onclick="approvePayment(this)" class="text-emerald-400 hover:text-emerald-300 text-xs font-bold">Approve</button>
+                    <button onclick="rejectPayment(this)" class="text-rose-400 hover:text-rose-300 text-xs font-bold ml-2">Reject</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="font-display font-bold text-xl mb-4">QR Payment Settings</h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-xs text-zinc-400 mb-2">UPI ID</label>
+              <input type="text" value="sardar492057@okaxis" class="input-glass px-4 py-3 w-full text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-2">Phone Number</label>
+              <input type="text" value="7973245671" class="input-glass px-4 py-3 w-full text-sm" />
+            </div>
+          </div>
+          <div class="mt-4 border border-dashed border-white/10 rounded-xl p-6 text-center hover:bg-white/5 transition">
+            <i class="fa-solid fa-file-arrow-up text-3xl text-zinc-600 mb-2"></i>
+            <p class="text-xs text-zinc-500">Upload / Replace QR Image (Admin Only)</p>
+          </div>
+          
+          <div class="mt-6 flex gap-4">
+            <button onclick="showToast('QR settings saved')" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-bold">Save Settings</button>
+            <a href="#admin" onclick="showToast('Tools enabled')" class="btn-secondary px-5 py-2.5 rounded-xl text-sm font-bold">Manage Tools</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/5 bg-[#05050a] mt-auto">
+    <div class="max-w-6xl mx-auto px-6 py-12">
+      <div class="grid md:grid-cols-4 gap-10 mb-10">
+        <div class="md:col-span-2">
+          <a href="#" class="flex items-center gap-2 mb-4">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-purpleAccent to-blueAccent flex items-center justify-center shadow-lg">
+              <i class="fa-solid fa-bolt text-white text-sm"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl tracking-tight">ToolPop <span class="text-purpleAccent">AI</span></span>
+          </a>
+          <p class="text-zinc-400 text-sm">Create. Play. Discover. The ultimate AI playground for creators, gamers, and innovators.</p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold mb-4">Navigation</h4>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li><a href="#ai-tools" class="hover:text-white transition">AI Tools</a></li>
+            <li><a href="#games" class="hover:text-white transition">Games</a></li>
+            <li><a href="#creator-tools" class="hover:text-white transition">Creator Tools</a></li>
+            <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold mb-4">Legal</h4>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            <li><a href="#" onclick="showToast('Privacy Policy')" class="hover:text-white transition">Privacy Policy</a></li>
+            <li><a href="#" onclick="showToast('Terms of Service')" class="hover:text-white transition">Terms of Service</a></li>
+            <li><a href="#" onclick="showToast('Refund Policy')" class="hover:text-white transition">Refund Policy</a></li>
+            <li><a href="#" onclick="showToast('Contact')" class="hover:text-white transition">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 gap-4">
+        <div class="flex gap-4">
+          <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition text-white"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition text-white"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition text-white"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" aria-label="X" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition text-white"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+        <p class="text-xs text-zinc-600">© 2026 ToolPop AI. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    // Tools Data
+    const aiTools = [
+      { name: "AI Story Generator", desc: "Generate engaging short stories.", cat: "writing", icon: "fa-book-open" },
+      { name: "AI Caption Generator", desc: "Craft perfect captions.", cat: "writing", icon: "fa-comment-dots" },
+      { name: "AI Bio Generator", desc: "Write a powerful bio.", cat: "writing", icon: "fa-id-card" },
+      { name: "AI Email Generator", desc: "Compose professional emails.", cat: "writing", icon: "fa-envelope" },
+      { name: "AI Rewriter", desc: "Rephrase any text.", cat: "writing", icon: "fa-feather-pointed" },
+      { name: "AI Summarizer", desc: "Summarize long articles.", cat: "writing", icon: "fa-compress" },
+      { name: "YouTube Script Generator", desc: "Write high-retention scripts.", cat: "creator", icon: "fa-youtube" },
+      { name: "YouTube Title Generator", desc: "Create SEO-friendly titles.", cat: "creator", icon: "fa-heading" },
+      { name: "Shorts Script Generator", desc: "Quick scripts for Shorts.", cat: "creator", icon: "fa-film" },
+      { name: "Thumbnail Idea Generator", desc: "Inspire thumbnail designs.", cat: "creator", icon: "fa-image" },
+      { name: "Instagram Caption Generator", desc: "Captions for Instagram.", cat: "creator", icon: "fa-camera" },
+      { name: "Hashtag Generator", desc: "Trending hashtag ideas.", cat: "creator", icon: "fa-hashtag" },
+      { name: "AI Image Prompt Generator", desc: "Stunning image prompts.", cat: "creative", icon: "fa-image" },
+      { name: "Character Generator", desc: "Design unique characters.", cat: "creative", icon: "fa-user-astronaut" },
+      { name: "Story Idea Generator", desc: "New plot ideas.", cat: "creative", icon: "fa-lightbulb" },
+      { name: "Video Prompt Generator", desc: "Video generation prompts.", cat: "creative", icon: "fa-video" }
+    ];
+
+    // Render Tools
+    function renderTools(filter = 'all') {
+      const grid = document.getElementById('toolsGrid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? aiTools : aiTools.filter(t => t.cat === filter);
+      filtered.forEach(tool => {
+        const card = document.createElement('div');
+        card.className = 'glass-card p-6';
+        card.innerHTML = `
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/10 to-blue-500/10 border border-white/5 flex items-center justify-center text-violet-300">
+              <i class="fa-solid ${tool.icon}"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg">${tool.name}</h3>
+          </div>
+          <p class="text-zinc-400 text-sm mb-4">${tool.desc}</p>
+          <div class="space-y-3">
+            <textarea placeholder="Enter your input or prompt..." class="input-glass px-4 py-3 w-full h-24 text-sm resize-none"></textarea>
+            <button onclick="runTool(this, '${tool.name}')" class="btn-primary w-full py-2.5 rounded-xl text-sm font-bold">Generate</button>
+            <div class="hidden result-area mt-3 p-4 rounded-xl bg-gradient-to-br from-violet-500/10 to-blue-500/10 border border-white/5 text-sm text-zinc-200">
+              <p>Placeholder AI response for <strong>${tool.name}</strong>. In production, this connects to your secure backend API.</p>
+              <div class="flex gap-2 mt-3">
+                <button onclick="copyResult(this)" class="btn-secondary px-3 py-1 rounded-lg text-xs">Copy</button>
+                <button onclick="saveResult(this)" class="btn-secondary px-3 py-1 rounded-lg text-xs">Save</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterTools(cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-white/10');
+        b.classList.add('bg-transparent');
+      });
+      const btn = Array.from(document.querySelectorAll('.filter-btn')).find(b => b.innerText.toLowerCase().includes(cat === 'all' ? 'all' : cat));
+      if (btn) {
+        btn.classList.remove('bg-transparent');
+        btn.classList.add('bg-white/10');
+      }
+      renderTools(cat);
+    }
+
+    function runTool(btn, name) {
+      btn.innerText = 'Generating...';
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+      setTimeout(() => {
+        btn.innerText = 'Generate';
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+        const resultArea = btn.parentElement.querySelector('.result-area');
+        resultArea.classList.remove('hidden');
+      }, 1500);
+    }
+
+    function copyResult(btn) {
+      const text = btn.closest('.result-area').innerText;
+      navigator.clipboard.writeText(text);
+      showToast('Copied to clipboard');
+    }
+
+    function saveResult(btn) {
+      showToast('Result saved to your account');
+    }
+
+    // Creator Tools
+    const creatorTools = [
+      { name: "YouTube Title Generator", cat: "youtube", icon: "fa-youtube" },
+      { name: "YouTube Description Generator", cat: "youtube", icon: "fa-align-left" },
+      { name: "Shorts Script Generator", cat: "youtube", icon: "fa-film" },
+      { name: "Thumbnail Ideas", cat: "youtube", icon: "fa-image" },
+      { name: "Instagram Caption Generator", cat: "social", icon: "fa-camera" },
+      { name: "TikTok Caption Generator", cat: "social", icon: "fa-tiktok" },
+      { name: "Hashtag Generator", cat: "social", icon: "fa-hashtag" },
+      { name: "Viral Hook Generator", cat: "social", icon: "fa-bolt" }
+    ];
+
+    function renderCreatorTools() {
+      const grid = document.getElementById('creatorGrid');
+      grid.innerHTML = '';
+      creatorTools.forEach(tool => {
+        const card = document.createElement('div');
+        card.className = 'glass-card p-6';
+        card.innerHTML = `
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500/10 to-rose-500/10 border border-white/5 flex items-center justify-center text-pink-300">
+              <i class="fa-solid ${tool.icon}"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg">${tool.name}</h3>
+          </div>
+          <textarea placeholder="Enter topic or description..." class="input-glass px-4 py-3 w-full h-20 text-sm resize-none mb-3"></textarea>
+          <button onclick="showToast('Created ${tool.name} result')" class="btn-primary w-full py-2.5 rounded-xl text-sm font-bold">Generate</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function searchCreatorTools(query) {
+      const cards = document.querySelectorAll('#creatorGrid > div');
+      cards.forEach(card => {
+        const name = card.querySelector('h3').innerText.toLowerCase();
+        card.style.display = name.includes(query.toLowerCase()) ? 'block' : 'none';
+      });
+    }
+
+    // Games
+    let currentGame = '';
+    function startGame(game) {
+      currentGame = game;
+      document.getElementById('gameArea').classList.remove('hidden');
+      document.getElementById('gameResult').classList.add('hidden');
+      document.getElementById('roastArea').classList.add('hidden');
+      document.getElementById('personalityArea').classList.add('hidden');
+      document.getElementById('storyArea').classList.add('hidden');
+      document.getElementById('triviaArea').classList.add('hidden');
+
+      if (game === 'roast') {
+        document.getElementById('gameTitle').innerText = 'AI Roast Me';
+        document.getElementById('gameStatus').innerText = 'Type a topic and hit generate for a funny AI roast.';
+        document.getElementById('roastArea').classList.remove('hidden');
+      } else if (game === 'personality') {
+        document.getElementById('gameTitle').innerText = 'Guess My Personality';
+        document.getElementById('gameStatus').innerText = 'Quick questions to reveal your AI profile.';
+        document.getElementById('personalityArea').classList.remove('hidden');
+      } else if (game === 'story') {
+        document.getElementById('gameTitle').innerText = 'AI Story Challenge';
+        document.getElementById('gameStatus').innerText = 'Start a story and the AI will continue it.';
+        document.getElementById('storyArea').classList.remove('hidden');
+      } else if (game === 'trivia') {
+        document.getElementById('gameTitle').innerText = 'Trivia Challenge';
+        document.getElementById('gameStatus').innerText = 'Test your knowledge.';
+        document.getElementById('triviaArea').classList.remove('hidden');
+        document.getElementById('triviaQ').innerText = 'What is the capital of France?';
+        document.getElementById('triviaOptions').innerHTML = `
+          <button onclick="showTriviaResult('Paris')" class="bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-2 rounded-xl">Paris</button>
+          <button onclick="showTriviaResult('Berlin')" class="bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-2 rounded-xl">Berlin</button>
+          <button onclick="showTriviaResult('Madrid')" class="bg-white/10 hover:bg-white/15 border border-white/10 px-4 py-2 rounded-xl">Madrid</button>
+        `;
+      }
+      document.getElementById('gameArea').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function generateRoast() {
+      const input = document.getElementById('roastInput').value || 'my lazy roommate';
+      document.getElementById('gameResult').classList.remove('hidden');
+      document.getElementById('gameResultText').innerText = `AI Roast: "${input}" is so slow, they could finish a sprint in a marathon and still be last.`;
+    }
+
+    function generatePersonality() {
+      document.getElementById('gameResult').classList.remove('hidden');
+      document.getElementById('gameResultText').innerText = "Prediction: You are the 'Creative Dreamer'. You love art, ideas, and spontaneous adventures.";
+    }
+
+    function generateStory() {
+      const input = document.getElementById('storyInput').value || 'Once upon a time...';
+      document.getElementById('gameResult').classList.remove('hidden');
+      document.getElementById('gameResultText').innerText = `Story continues: "...in a city built on clouds, a mysterious stranger offered you a golden key."`;
+    }
+
+    function showTriviaResult(answer) {
+      document.getElementById('gameResult').classList.remove('hidden');
+      const isCorrect = answer === 'Paris';
+      document.getElementById('gameResultText').innerHTML = isCorrect ? `Correct! Paris is the capital. Great job!` : `Not quite. The answer is Paris.`;
+    }
+
+    function shareResult() {
+      showToast('Copied share link. Ready to share!');
+    }
+
+    // Payment
+    function showPaymentForm() {
+      document.getElementById('payment').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handlePaymentVerification(e) {
+      e.preventDefault();
+      document.getElementById('paymentStatus').classList.remove('hidden');
+      document.getElementById('paymentStatus').innerText = 'Payment submitted successfully. Your payment will be reviewed.';
+      showToast('Payment submitted. Review pending.');
+    }
+
+    // Admin Functions
+    function approvePayment(btn) {
+      const row = btn.closest('tr');
+      const cell = row.querySelector('td:nth-child(6)');
+      cell.innerHTML = '<span class="text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full text-xs">Approved</span>';
+      showToast('Payment approved. Pro membership activated.');
+    }
+
+    function rejectPayment(btn) {
+      const row = btn.closest('tr');
+      const cell = row.querySelector('td:nth-child(6)');
+      cell.innerHTML = '<span class="text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full text-xs">Rejected</span>';
+      showToast('Payment rejected.');
+    }
+
+    // Auth / Account
+    function handleLogin(e) {
+      e.preventDefault();
+      document.getElementById('authForms').classList.add('hidden');
+      document.getElementById('userDashboard').classList.remove('hidden');
+      showToast('Welcome back, User!');
+    }
+
+    function showSignup() {
+      document.getElementById('authForms').classList.add('hidden');
+      document.getElementById('userDashboard').classList.remove('hidden');
+      showToast('Account created. Welcome!');
+    }
+
+    function logout() {
+      document.getElementById('authForms').classList.remove('hidden');
+      document.getElementById('userDashboard').classList.add('hidden');
+      showToast('Signed out');
+    }
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTools('all');
+      renderCreatorTools();
+    });
+  </script>
+</body>
+</html>
